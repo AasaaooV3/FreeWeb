@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeWeb - Publica tu página web gratis</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-accent: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--bg-secondary);
+            padding: 1.25rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background-color: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .panel-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .domain-input-wrapper {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .domain-input-wrapper:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        .domain-input-wrapper input {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            padding: 0.85rem 0;
+            width: 100%;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .domain-addon {
+            color: var(--accent);
+            font-weight: 700;
+            padding-left: 0.5rem;
+            user-select: none;
+        }
+
+        .editor-container {
+            display: flex;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            flex: 1;
+            min-height: 400px;
+        }
+
+        .line-numbers {
+            width: 45px;
+            padding: 1rem 0;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-right: 1px solid var(--border);
+            color: rgba(148, 163, 184, 0.5);
+            text-align: center;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            user-select: none;
+        }
+
+        .code-textarea {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #f1f5f9;
+            padding: 1rem;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+            tab-size: 4;
+            overflow-y: auto;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.85rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .sites-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            overflow-y: auto;
+            max-height: 600px;
+        }
+
+        .site-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .site-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .site-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            max-width: 70%;
+        }
+
+        .site-url {
+            color: var(--success);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            word-break: break-all;
+        }
+
+        .site-url:hover {
+            text-decoration: underline;
+        }
+
+        .site-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.6rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-icon:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // Enrutador del lado del cliente (Client-Side Router) de FreeWeb
+        // intercepta la ejecución antes de pintar el DOM principal si detecta el parámetro del subdominio
+        (function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const siteParam = urlParams.get('site');
+            
+            if (siteParam) {
+                const publishedSites = JSON.parse(localStorage.getItem('freeweb_sites') || '{}');
+                if (publishedSites[siteParam]) {
+                    document.open();
+                    document.write(publishedSites[siteParam].html);
+                    document.close();
+                } else {
+                    document.write(`
+                        <!DOCTYPE html>
+                        <html lang="es">
+                        <head>
+                            <meta charset="UTF-8">
+                            <title>404 - Sitio no encontrado</title>
+                            <style>
+                                body { background: #0f172a; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: sans-serif; text-align: center; margin: 0; }
+                                h1 { font-size: 4rem; margin: 0 0 10px 0; color: #ef4444; }
+                                p { color: #94a3b8; font-size: 1.25rem; margin-bottom: 25px; }
+                                a { color: #fff; background: #3b82f6; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: 600; transition: background 0.2s; }
+                                a:hover { background: #2563eb; }
+                            </style>
+                        </head>
+                        <body>
+                            <h1>404</h1>
+                            <p>El subdominio <strong>${siteParam}.freeweb.io</strong> no existe o fue eliminado.</p>
+                            <a href="${window.location.origin + window.location.pathname}">Volver a FreeWeb.io</a>
+                        </body>
+                        </html>
+                    `);
+                    document.close();
+                }
+                // Detiene por completo la carga de la aplicación base para este subdominio de simulación real
+                window.stop();
+            }
+        })();
+    </script>
+
+    <header>
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            FreeWeb<span>.io</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Panel de Configuración y Editor -->
+        <div class="panel">
+            <div class="panel-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                Publicar Nuevo Sitio Web
+            </div>
+            
+            <div class="form-group">
+                <label for="subdomain">Configura tu URL única</label>
+                <div class="domain-input-wrapper">
+                    <input type="text" id="subdomain" placeholder="tu-marca-o-nombre" autocomplete="off" spellcheck="false" required>
+                    <span class="domain-addon">.freeweb.io</span>
+                </div>
+            </div>
+
+            <div class="form-group" style="flex: 1; display: flex; flex-direction: column;">
+                <label for="code">Código de Origen (HTML, CSS, JS)</label>
+                <div class="editor-container">
+                    <div class="line-numbers" id="lineNumbers">1</div>
+                    <textarea id="code" class="code-textarea" placeholder="<!DOCTYPE html>&#10;<html lang='es'>&#10;<head>&#10;    <title>Mi Sitio Oficial</title>&#10;</head>&#10;<body>&#10;    <h1>¡Hola Mundo desde FreeWeb!</h1>&#10;</body>&#10;</html>" spellcheck="false" required></textarea>
+                </div>
+            </div>
+
+            <button class="btn" id="publishBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                Desplegar Servidor de Producción
+            </button>
+        </div>
+
+        <!-- Panel de Base de Datos / Sitios Creados -->
+        <div class="panel">
+            <div class="panel-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line><line x1="12" y1="17" x2="12" y2="21"></line><line x1="7" y1="21" x2="17" y2="21"></line></svg>
+                Tus Despliegues Activos
+            </div>
+            
+            <div class="sites-list" id="sitesList">
+                <!-- Inyección Dinámica vía JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const codeTextarea = document.getElementById('code');
+            const lineNumbers = document.getElementById('lineNumbers');
+            const subdomainInput = document.getElementById('subdomain');
+            const publishBtn = document.getElementById('publishBtn');
+            const sitesList = document.getElementById('sitesList');
+
+            // Actualización dinámica de los números de líneas del editor dedicado
+            codeTextarea.addEventListener('input', () => {
+                const lines = codeTextarea.value.split('
+').length;
+                lineNumbers.innerHTML = Array(lines).fill(0).map((_, i) => i + 1).join('<br>');
+            });
+
+            // Manejo de la tabulación indentada real dentro de la caja de texto
+            codeTextarea.addEventListener('keydown', (e) => {
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    const start = codeTextarea.selectionStart;
+                    const end = codeTextarea.selectionEnd;
+                    codeTextarea.value = codeTextarea.value.substring(0, start) + "    " + codeTextarea.value.substring(end);
+                    codeTextarea.selectionStart = codeTextarea.selectionEnd = start + 4;
+                }
+            });
+
+            // Renderizado y lectura del LocalStorage de los servidores asignados
+            function loadSites() {
+                const sites = JSON.parse(localStorage.getItem('freeweb_sites') || '{}');
+                sitesList.innerHTML = '';
+                const keys = Object.keys(sites);
+
+                if (keys.length === 0) {
+                    sitesList.innerHTML = `
+                        <div class="empty-state">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                            <p>No hay infraestructuras registradas en este navegador web.</p>
+                        </div>`;
+                    return;
+                }
+
+                keys.forEach(subdomain => {
+                    const site = sites[subdomain];
+                    const currentFileUrl = window.location.origin + window.location.pathname;
+                    const deploymentUrl = `${currentFileUrl}?site=${subdomain}`;
+
+                    const card = document.createElement('div');
+                    card.className = 'site-card';
+                    card.innerHTML = `
+                        <div class="site-info">
+                            <a href="${deploymentUrl}" target="_blank" class="site-url">
+                                ${subdomain}.freeweb.io
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                            <span class="site-date">Desplegado: ${site.date}</span>
+                        </div>
+                        <div class="actions">
+                            <button class="btn-icon delete-btn" data-id="${subdomain}" title="Destruir Servidor">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                            </button>
+                        </div>
+                    `;
+                    sitesList.appendChild(card);
+                });
+
+                // Escucha de eventos para la destrucción lógica de subdominios
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const currentTarget = e.currentTarget;
+                        const id = currentTarget.getAttribute('data-id');
+                        deleteSite(id);
+                    });
+                });
+            }
+
+            // Publicación y validación estricta de subdominios
+            publishBtn.addEventListener('click', () => {
+                const subdomain = subdomainInput.value.trim().toLowerCase();
+                const htmlCode = codeTextarea.value.trim();
+
+                if (!subdomain || !htmlCode) {
+                    alert('Error: El subdominio y el código de origen no pueden estar vacíos.');
+                    return;
+                }
+
+                // Expresión regular para garantizar URLs limpias y seguras
+                if (!/^[a-z0-9-]+$/.test(subdomain)) {
+                    alert('Error de formato: El subdominio solo acepta caracteres alfanuméricos minúsculos y guiones (-).');
+                    return;
+                }
+
+                const sites = JSON.parse(localStorage.getItem('freeweb_sites') || '{}');
+                
+                sites[subdomain] = {
+                    html: htmlCode,
+                    date: new Date().toLocaleString()
+                };
+
+                localStorage.setItem('freeweb_sites', JSON.stringify(sites));
+                
+                // Limpieza del entorno de trabajo listo para el próximo despliegue
+                subdomainInput.value = '';
+                codeTextarea.value = '';
+                lineNumbers.innerHTML = '1';
+                
+                loadSites();
+                alert(`¡Éxito absoluto! Tu sitio ya está corriendo en vivo bajo el dominio simulado de producción: ${subdomain}.freeweb.io`);
+            });
+
+            function deleteSite(subdomain) {
+                if (confirm(`¿Confirmas la desconexión total y destrucción de los servidores de ${subdomain}.freeweb.io?`)) {
+                    const sites = JSON.parse(localStorage.getItem('freeweb_sites') || '{}');
+                    delete sites[subdomain];
+                    localStorage.setItem('freeweb_sites', JSON.stringify(sites));
+                    loadSites();
+                }
+            }
+
+            // Inicialización de la suite de despliegues activos
+            loadSites();
+        });
+    </script>
+</body>
+</html>
